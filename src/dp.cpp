@@ -66,7 +66,7 @@ static long long MFKnapsack(int i, int j, const KnapsackInstance &instance, std:
         }
         else
         {
-            value = std::max(MFKnapsack(i - 1, j, instance, F, basicOps), MFKnapsack(i - 1, j - weight, instance, F, basicOps));
+            value = std::max(MFKnapsack(i - 1, j, instance, F, basicOps), itemValue + MFKnapsack(i - 1, j - weight, instance, F, basicOps));
         }
         F[i][j] = value;
     }
@@ -77,7 +77,7 @@ Result knapsackMemoryFunction(const KnapsackInstance &instance)
 {
     const int n = instance.numItems();
     const int w = instance.capacity;
-    std::vector<std::vector<long long>> F(n + 1, std::vector<long long>(w + 1));
+    std::vector<std::vector<long long>> F(n + 1, std::vector<long long>(w + 1, -1));
 
     for (int j = 0; j <= w; ++j)
     {
