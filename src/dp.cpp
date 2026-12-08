@@ -1,7 +1,7 @@
 #include "dp.h"
 #include <algorithm>
 
-Result KnapsackDp(const KnapsackInstance &instance)
+Result knapsackTraditional(const KnapsackInstance &instance)
 {
     const int n = instance.numItems();
     const int w = instance.capacity;

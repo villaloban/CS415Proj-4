@@ -2,13 +2,14 @@
 #include <iostream>
 #include <fstream>
 
-std::string filePrefix(int caseid)
+std::string filePrefix(int caseId)
 {
-    if (caseid < 0)
+    std::string num = std::to_string(caseId);
+    if (caseId < 10)
     {
-        return "invalid";
+        num = "0" + num;
     }
-    return "case_" + std::to_string(caseid);
+    return "p" + num;
 }
 
 std::vector<int> readInts(const std::string &filename)
@@ -31,7 +32,8 @@ std::vector<int> readInts(const std::string &filename)
 
 KnapsackInstance readInstance(int caseId, const std::string &dataDir)
 {
-    std::string base = dataDir + "/" + filePrefix(caseId);
+    std::string prefix = filePrefix(caseId);
+    std::string base = dataDir + "/" + prefix;
     KnapsackInstance instance;
     std::vector<int> capacity = readInts(base + "_c.txt");
     if (capacity.empty())
@@ -55,14 +57,16 @@ void printHeader(int caseId, const KnapsackInstance &instance)
     std::string filename = filePrefix(caseId);
 
     std::cout << "File containing the capacity, weights, and values are: "
-              << filename << "_c.txt, " << filename << "_w.txt, " << filename << "_v.txt" << std::endl
-              << "knapsack capacity: " << instance.capacity << ". Total number of items: " << instance.weights.size() << std::endl;
+              << filename << "_c.txt, " << filename << "_w.txt, " << filename << "_v.txt" << std::endl;
+
+    std::cout << std::endl;
+    std::cout << "Knapsack capacity = " << instance.capacity << ". Total number of items = " << instance.weights.size() << std::endl;
 }
 
 void printResult(const std::string &label, const Result &result)
 {
-    std::cout << label << " optimal value: " << result.value << std::endl;
-    std::cout << label << " optimal subset: ";
+    std::cout << label << " Optimal value: " << result.value << std::endl;
+    std::cout << label << " Optimal subset: {";
     for (size_t i = 0; i < result.subset.size(); ++i)
     {
         std::cout << result.subset[i];
@@ -71,6 +75,7 @@ void printResult(const std::string &label, const Result &result)
             std::cout << ", ";
         }
     }
+    std::cout << "}";
     std::cout << std::endl;
     std::cout << label << " Total Basic Ops: " << result.basicOps << std::endl;
     if (result.space != -1)
