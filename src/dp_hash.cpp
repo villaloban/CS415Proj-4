@@ -36,6 +36,7 @@ long long mfHash(int i, int j, const KnapsackInstance &inst, HashTable &table, i
     {
         return value;
     }
+    basicOps++;
     int weight = inst.weights[i - 1];
     long long valuei = inst.values[i - 1];
 
@@ -78,6 +79,7 @@ Result knapsackHashTable(const KnapsackInstance &instance,
     int j = w;
     for (int i = n; i >= 1; --i)
     {
+        basicOps++;
         if (F(i, j, table, basicOps) != F(i - 1, j, table, basicOps))
         {
             subset.push_back(i);
