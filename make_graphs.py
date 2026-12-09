@@ -82,28 +82,61 @@ def graph_compare(rows, out_dir, log, cols, names, title, filename):
     save(fig, out_dir, filename)
 
 
-def graph_k_sweep(rows, out_dir):
+def graph_k_sweep(rows, out_dir, log):
     rows = sorted(rows, key=lambda r: float(r["k"]))
     k = column(rows, "k")
-    fig, ax = plt.subplots(figsize=(9, 5))
-    for col, marker, name in [("ops_vanilla", "o", "Vanilla hash"),
-                              ("ops_bitconcat", "s", "Bit-concatenation hash")]:
-        pts = [(kv, float(r[col])) for kv, r in zip(k, rows)
-               if (r.get(col) or "").strip()]          # skip blank cells
-        if pts:
-            ax.plot([a for a, _ in pts], [b for _, b in pts], marker=marker, label=name)
+
+    def series(col):
+        return {kv: float(r[col]) for kv, r in zip(k, rows) if (r.get(col) or "").strip()}
+
+    van = series("ops_vanilla")
+    bit = series("ops_bitconcat") if "ops_bitconcat" in rows[0] else {}
+    both = sorted(set(van) & set(bit))
+
+    if both:
+        fig, (ax, ax_diff) = plt.subplots(2, 1, figsize=(9, 8), sharex=True,
+                                          gridspec_kw={"height_ratios": [3, 2]})
+    else:
+        fig, ax = plt.subplots(figsize=(9, 5))
+
+    # Vanilla: big solid circles, solid line, drawn underneath.
+    if van:
+        xs = sorted(van)
+        ax.plot(xs, [van[x] for x in xs], color="tab:blue", linestyle="-",
+                linewidth=2.5, marker="o", markersize=11, label="Vanilla hash", zorder=2)
+    # Bit-concat: small hollow squares, dashed line, drawn on top so both show.
+    if bit:
+        xs = sorted(bit)
+        ax.plot(xs, [bit[x] for x in xs], color="tab:orange", linestyle="--",
+                linewidth=1.8, marker="s", markersize=6, markerfacecolor="white",
+                markeredgewidth=1.8, label="Bit-concatenation hash", zorder=3)
+
     ax.set_xscale("log")
-    ax.set_xlabel("Space: number of buckets k (log scale)")
-    ax.set_ylabel("Time: number of basic operations")
+    if log:
+        ax.set_yscale("log")
+    ax.set_ylabel("Time: number of basic operations" + (" (log scale)" if log else ""))
     ax.set_title("Task 1c: time vs. space for different k")
-    ax.grid(alpha=0.3)
+    ax.grid(alpha=0.3, which="both" if log else "major")
     ax.legend()
+
+    # Second panel: difference between the two hashes, so small gaps are visible.
+    if both:
+        diff = [(bit[x] - van[x]) / van[x] * 100 for x in both]
+        ax_diff.axhline(0, color="gray", linewidth=1)
+        ax_diff.plot(both, diff, color="tab:purple", marker="D", linewidth=1.8)
+        ax_diff.set_xscale("log")
+        ax_diff.set_ylabel("Bit-concat vs. vanilla\n(% difference in ops)")
+        ax_diff.grid(alpha=0.3)
+        ax_diff.set_xlabel("Space: number of buckets k (log scale)")
+    else:
+        ax.set_xlabel("Space: number of buckets k (log scale)")
+
     save(fig, out_dir, "graph_1c_k_sweep.png")
 
 
 def graph_task1_vs_task2(rows, out_dir, dp, greedy, log):
     labels = case_labels(rows)
-    fig, (ax_ops, ax_val) = plt.subplots(1, 2, figsize=(13, 5))
+    fig, (ax_ops, ax_val) = plt.subplots(1, 2, figsize=(15, 5.5))
 
     grouped_bars(ax_ops, labels, [
         (f"Task {dp}", column(rows, f"ops_{dp}")),
@@ -111,12 +144,21 @@ def graph_task1_vs_task2(rows, out_dir, dp, greedy, log):
     ], log)
     ax_ops.set_title("Basic operations")
 
+    dp_vals = column(rows, "value_dp")
+    gr_vals = column(rows, "value_greedy")
+    # Always log scale here: values range from tens (p00) to millions (p08).
     grouped_bars(ax_val, labels, [
-        ("DP (optimal value)", column(rows, "value_dp")),
-        ("Greedy (best value found)", column(rows, "value_greedy")),
-    ], log=False)
-    ax_val.set_ylabel("Knapsack value")
-    ax_val.set_title("Value found")
+        ("DP (optimal value)", dp_vals),
+        ("Greedy (best value found)", gr_vals),
+    ], log=True)
+    ax_val.set_ylabel("Knapsack value (log scale)")
+    ax_val.set_title("Value found (label = greedy as % of optimal)")
+    # Label each greedy bar with its percentage of the DP optimum.
+    for idx, (d, g) in enumerate(zip(dp_vals, gr_vals)):
+        pct = 100 * g / d if d else 0
+        ax_val.annotate(f"{pct:.0f}%", (idx + 0.2, g), textcoords="offset points",
+                        xytext=(0, 4), ha="center", fontsize=8)
+    ax_val.set_ylim(top=max(dp_vals) * 4)   # headroom for labels and legend
 
     fig.suptitle(f"Task {dp} vs. Task {greedy}")
     save(fig, out_dir, "graph_task1_vs_task2.png")
@@ -149,7 +191,7 @@ def main():
 
     k_path = os.path.join(args.dir, "k_sweep.csv")
     if os.path.exists(k_path) and len(open(k_path).read().strip().splitlines()) > 1:
-        graph_k_sweep(read_csv(k_path), out_dir)
+        graph_k_sweep(read_csv(k_path), out_dir, args.log)
     else:
         print("skipped k_sweep.csv graph (file missing or empty)")
 
