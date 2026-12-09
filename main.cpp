@@ -34,8 +34,6 @@ int main(int argc, char *argv[])
     std::cout << std::endl;
     printResult("(1c) Space-efficient Dynamic Programming", knapsackHashTable(instance, K, vanillaHash));
     std::cout << std::endl;
-    printResult("(1c) Space-efficient Bit-concatenation Hash", knapsackHashTable(instance, K, bitConcatHash));
-    std::cout << std::endl;
     printResult("(2a) Greedy Approach", greedySort(instance));
     std::cout << std::endl;
     printResult("(2b) Heap-based Greedy Approach", greedyHeap(instance));

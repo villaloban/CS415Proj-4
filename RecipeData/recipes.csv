@@ -1,0 +1,16 @@
+id,name,cost_cents,servings,nutrition_score,value
+1,Jeera Pulao (Cumin Rice),299,4,2,8
+2,Pasta Aglio e Olio,537,4,2,8
+3,Sweet Potato Quinoa with Hazelnuts,657,4,4,16
+4,Tagliatelle with Chickpeas,733,4,4,16
+5,Chicken and Sauerkraut,806,4,2,8
+6,Upside-Down Shepherds Pie,887,4,3,12
+7,Fettuccine Carbonara,1063,8,2,16
+8,Greek Braised Chicken Legs,1218,4,3,12
+9,Fiesta Spaghetti Tacos,1291,5,2,10
+10,Roasted Pork Shoulder,1347,8,3,24
+11,Brothy Beans with Cream,1454,8,3,24
+12,Greek Turkey Tenderloins,1599,4,5,20
+13,Ranchero Beef Pizza,1612,6,1,6
+14,Barbecued Salmon Steaks,2132,4,3,12
+15,Gorgonzola-Crusted Filet Mignon,2257,2,2,4

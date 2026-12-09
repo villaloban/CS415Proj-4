@@ -1,0 +1,101 @@
+id,name,cost_cents,servings,nutrition_score,value
+1,Spicy Black Bean Burgers,410,4,3,12
+2,Freezer Bag Chicken and Broccoli Stir-Fry,961,4,3,12
+3,Mexican Pizza I,1597,4,3,12
+4,Mixed oyster mushroom and ginger noodles,626,4,2,8
+5,Noodles,1253,8,3,24
+6,Torta di risotto with char-grilled Portobello mushrooms and three cheeses,1172,6,3,18
+7,Chicken Wings in Honey Sauce - Crock Pot,1890,4,2,8
+8,Asian Meatballs,1548,4,3,12
+9,Spinach Pie,2496,8,3,24
+10,Pollo In Potacchio,1653,5,3,15
+11,Mexican Fiesta Rice Bowls,431,6,4,24
+12,Crabmeat Ravioli with Clam Sauce,1294,6,4,24
+13,Sheet-Pan Harissa Chicken & Sweet Potatoes,1148,4,3,12
+14,Oriental Pork Tenderloin,918,4,3,12
+15,Crock Pot Ravioli,1503,8,2,16
+16,Salmon And Sorrel Troisgros,4408,4,2,8
+17,Spaghetti di Capri,1075,6,3,18
+18,Bulgur Pilaf with Eggplant Pepper & Tomatoes (Hondros me Melitzanes),1410,6,3,18
+19,Keto Beef Rags Low Carb & Diabetic Friendly,1560,7,3,21
+20,Basil Chicken Stack-ups,869,4,3,12
+21,Sticky Balsamic Ribs,3080,8,3,24
+22,Hot Roast Snapper with Coconut Chile and Lime Salsa,3828,8,3,24
+23,Spaghetti Bolognaise,1548,4,4,16
+24,Real Simple Chicken & Dumplings,1481,4,2,8
+25,Raisin Spice Coconut Milk Kugel,1302,6,3,18
+26,Roasted Vegetables,1304,4,3,12
+27,Spaghetti with Baked Brie Mushrooms & Spinach,798,4,3,12
+28,Jazzed up Pork and Beans,851,8,5,40
+29,Grands! Mini Chicken Pot Pies,860,8,2,16
+30,Baked Chicken with Homemade Orange-Barbecue Sauce,1362,4,3,12
+31,Low Carb Jambalaya with Chicken Shrimp and Sausage,2995,6,2,12
+32,Bisquick Pizza,1968,8,1,8
+33,Shrimp and Avocado Skewers,711,4,4,16
+34,Spring Chick Pea Rotini & Veggies,851,4,3,12
+35,Texas on a Half shell Chicken Fried Steak,1444,4,4,16
+36,Sauerkraut Pizza,1083,10,2,20
+37,Roasted Squash Medley Recipe 5,1229,6,4,24
+38,Prawn and Chive Potstickers,1441,4,3,12
+39,Feisty Feta Chicken Pasta,1340,6,3,18
+40,Curry Lobster Rolls,825,4,2,8
+41,Puff Pastry Tomato Tarts,601,4,2,8
+42,Pasta with Roasted Cauliflower and Parmesan,934,8,3,24
+43,Grilled Cornish Hens,555,4,3,12
+44,Over-Easy Egg Hamburgers,1244,4,2,8
+45,Country Chicken Casserole,1289,5,4,20
+46,Curried Pork Chops with Roasted Apples & Leeks,1075,4,3,12
+47,Tangy Chicken and Black Bean Collard Wraps,1052,4,3,12
+48,Easy Salmon Teriyaki,2465,4,2,8
+49,Oven Roasted Artichokes With Parmesan & Garlic,491,2,4,8
+50,Chicken and Shrimp Toscano,525,8,3,24
+51,Roasted Turkey,4694,10,2,20
+52,Steamers,690,5,3,15
+53,Garam Masala Seared Salmon with Coconut-Curry Butter,3997,8,4,32
+54,Pork Ragout,1340,4,3,12
+55,Moms Baked Beans,745,8,3,24
+56,Stuffed Poblano Peppers With Squash Black Beans And Goat Cheese,2255,8,3,24
+57,Beef Carpaccio With Garlic Aioli,1108,4,3,12
+58,Beef Tenderloin With Shallot Mustard Sauce,3797,4,2,8
+59,The Glizzy,2634,6,3,18
+60,Lemon Linguine with Spinach and Sundried Tomatoes,519,4,3,12
+61,Roast Chicken (Mon Poulet Roti) -- Bouchon,837,4,2,8
+62,Golden Chickpeas With Cilantro Garlic Sun-Dried Tomatoes and Goat Cheese,353,4,4,16
+63,Meatless Chili Bake,1502,10,3,30
+64,Crock Pot Baslamic Pork,1228,6,4,24
+65,Lamb Marsala,3039,6,3,18
+66,Cheesy Meximac (Mexican Macaroni & Cheese),943,10,2,20
+67,Ranchero Beef Pizza,1213,6,1,6
+68,Grilled Chicken Legs with a 2-Ingredient Sticky-Sweet Sauce,1033,4,2,8
+69,Hungarian Goulash,2710,6,4,24
+70,Kung Pao Tofu,660,8,3,24
+71,Falafel (Basic Recipe),494,5,5,25
+72,Cheaters Chili,1724,10,5,50
+73,Cinnamon Pork Tenderloin,837,4,3,12
+74,Thai Summer Yellow Squash Curry,1048,5,1,5
+75,Chicken - Mongolian Chicken Stir Fry,767,3,4,12
+76,Zesty Spaghetti a la Puttanesca,477,4,3,12
+77,Indonesian Sweet and Sour Tofu With Vegetables,634,6,3,18
+78,Okra Gumbo,4056,6,2,12
+79,Mushroom and Cheese Flautas,1063,6,3,18
+80,Fish And Cumin Skewers,1273,4,4,16
+81,Marinated lamb cutlets,3731,8,2,16
+82,Spiced Mustard Hash Browns,734,4,2,8
+83,Lamb with Mint Orange & Pistachios,1196,8,2,16
+84,Roasted Sweet-Potato Casserole with Praline Streusel,1252,8,2,16
+85,Orange Chicken,528,4,4,16
+86,Beef and Sauerkraut,1027,2,3,6
+87,Spinach and Tomato Orzo,994,8,3,24
+88,Cheese Sauce Over Cauliflower,874,6,2,12
+89,Fish burgers with wasabi coleslaw,543,4,3,12
+90,Sweet Chili-Glazed Chicken Thighs,792,8,3,24
+91,Mexican Quinoa Casserole,1138,2,3,6
+92,Steak Carpaccio,1549,2,3,6
+93,Mexican-Style Beef Casserole,1190,8,3,24
+94,Pollo Agli Aromi,1346,4,3,12
+95,Honey Herb Roasted Chicken,1843,6,2,12
+96,Campfire Baked Apples,719,6,3,18
+97,Lomi Lomi Salmon,2864,6,4,24
+98,Chipotle Sweet Corn Meatloaf Chili or Chil,1189,6,3,18
+99,Grilled Veggie Skewers,1407,4,4,16
+100,Rosemary Baked Onions with Alfredo Sauce,1216,4,3,12
