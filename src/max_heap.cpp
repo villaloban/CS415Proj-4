@@ -8,13 +8,13 @@ void MaxHeap::SiftDown(std::vector<HeapNode> &heap, int k, int size, long long &
         if (j < size)
         {
             basicOps++;
-            if (heap[j].value * heap[j + 1].weight < heap[j + 1].value * heap[j].weight)
+            if (1LL * heap[j].value * heap[j + 1].weight < 1LL * heap[j + 1].value * heap[j].weight)
             {
                 j++;
             }
         }
         basicOps++;
-        if (heap[k].value * heap[j].weight >= heap[j].value * heap[k].weight)
+        if (1LL * heap[k].value * heap[j].weight >= 1LL * heap[j].value * heap[k].weight)
         {
             break;
         }

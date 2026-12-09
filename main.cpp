@@ -17,7 +17,7 @@ int main(int argc, char *argv[])
     }
 
     const std::string dataDir = "KnapsackTestData";
-    const long long K = 1009;
+    const long long K = 1139063;
 
     int caseId = std::stoi(argv[1]);
     KnapsackInstance instance = readInstance(caseId, dataDir);
@@ -33,8 +33,10 @@ int main(int argc, char *argv[])
     printResult("(1b) Memory-function Dynamic Programming", knapsackMemoryFunction(instance));
     std::cout << std::endl;
     printResult("(1c) Space-efficient Dynamic Programming", knapsackHashTable(instance, K, vanillaHash));
-    // printResult("(2a) Greedy Approach", greedySort(instance));
-    // printResult("(2b) Heap-based Greedy Approach", greedyHeap(instance));
+    std::cout << std::endl;
+    printResult("(2a) Greedy Approach", greedySort(instance));
+    std::cout << std::endl;
+    printResult("(2b) Heap-based Greedy Approach", greedyHeap(instance));
 
     return 0;
 }
