@@ -17,7 +17,7 @@ int main(int argc, char *argv[])
     }
 
     const std::string dataDir = "KnapsackTestData";
-    const long long K = 1139063;
+    const long long K = 1000;
 
     int caseId = std::stoi(argv[1]);
     KnapsackInstance instance = readInstance(caseId, dataDir);

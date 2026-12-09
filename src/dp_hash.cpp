@@ -25,7 +25,7 @@ long long bitConcatHash(int i, int j, int n, int w, long long k)
     return r % k;
 }
 
-long long mfHash(int i, int j, const KnapsackInstance &inst, HashTable &table, int &basicOps)
+long long mfHash(int i, int j, const KnapsackInstance &inst, HashTable &table, long long &basicOps)
 {
     if (i == 0 || j == 0)
     {
@@ -55,7 +55,7 @@ long long mfHash(int i, int j, const KnapsackInstance &inst, HashTable &table, i
 }
 
 // traceback function to retrieve the optimal subset of items
-long long F(int i, int j, const HashTable &table, int &basicOps)
+long long F(int i, int j, const HashTable &table, long long &basicOps)
 {
     if (i == 0 || j == 0)
     {
@@ -73,7 +73,7 @@ Result knapsackHashTable(const KnapsackInstance &instance,
     int n = instance.numItems();
     int w = instance.capacity;
     HashTable table(n, w, k, hash);
-    int basicOps = 0;
+    long long basicOps = 0;
     long long optimalValue = mfHash(n, w, instance, table, basicOps);
     std::vector<int> subset;
     int j = w;

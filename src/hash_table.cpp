@@ -23,7 +23,7 @@ long long HashTable::insert(int i, int j, long long value)
     return value;
 }
 
-bool HashTable::find(int i, int j, long long &value, int &basicOps) const
+bool HashTable::find(int i, int j, long long &value, long long &basicOps) const
 {
     int index = hashFunction(i, j, n, w, k);
     Cell *current = buckets[index];

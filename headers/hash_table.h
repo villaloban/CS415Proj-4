@@ -18,7 +18,7 @@ class HashTable
 public:
     HashTable(int numItems, int capacity, long long bucketCount, HashFunction hashFn);
     ~HashTable();
-    bool find(int i, int j, long long &value, int &basicOps) const;
+    bool find(int i, int j, long long &value, long long &basicOps) const;
     long long insert(int i, int j, long long value);
 
     HashTable(const HashTable &) = delete;
