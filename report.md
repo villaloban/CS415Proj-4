@@ -30,7 +30,7 @@ For our grocery optimizer I would pick 1b as 2b can leave a lot of the budget un
 For the design I thought of separating the files by task1, and task2 but when I asked claude how the structure could be optimized it gave me a new structure by separating the files by algorithms. This structure ultimately worked better as sorting and max_heap were there own files and ended up getting used in the greedy file. So ultimately it was more efficient as the code was cleaner to read. I also found out that int's can cause buffer overflow especially when we compute higher numbers so we use the variable long long to work with larger data. Also having the knapsack type as a struct was really easy to use in all the other files that it was needed in. For the graphs we had claude generate them as it was more efficient since none of us are familiar with however we did have to manually add the bit hash to the csv.  
 
 ## Outcome of Signature Project
-
+While working on the signature part of the project I feel as we got a better sense of how our algorithms work in real applications and functionality. I think that initially while doing the regular graphing I thought that greedy 2b would always be better then the traditional approach however that wasn't alway right. For example in our grocery optimizer we found that the greedy algorithm left a lot of the budget and didn't optimize correctly since it stops early were as 1b got better results because it checked all possible combinations and used all the budget. In all I feel as if this signature part of the project was a great addition to help internalize what we built and how it could be put to use with real world problems instead of just looking for output. 
 
 
 
